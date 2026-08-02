@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrientIA - Asistente Psicopedagógico para Orientadores</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra Lateral -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-brain"></i>
+                OrientIA
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" id="nav-evaluacion" onclick="openView('view-search', this)">
+                    <i class="ph ph-stethoscope"></i> Nueva Evaluación
+                </li>
+                <li class="nav-item" id="nav-informes" onclick="openView('view-informes', this)">
+                    <i class="ph ph-file-text"></i> Mis Informes
+                </li>
+                <li class="nav-item" id="nav-aci" onclick="openView('view-aci', this)">
+                    <i class="ph ph-files"></i> Gestor DIAC / ACIs
+                </li>
+                <li class="nav-item" id="nav-alumnado" onclick="openView('view-alumnado', this)">
+                    <i class="ph ph-users"></i> Alumnado (Casos)
+                </li>
+                <li class="nav-item" id="nav-familias" onclick="openView('view-familias', this)">
+                    <i class="ph ph-hand-heart"></i> Atención a Familias
+                </li>
+                <li class="nav-item" id="nav-protocolos" onclick="openView('view-protocolos', this)">
+                    <i class="ph ph-shield-check"></i> Protocolos Xunta
+                </li>
+                <li class="nav-item" id="nav-dua" onclick="openView('view-dua', this)">
+                    <i class="ph-bold ph-strategy"></i> Recursos DUA
+                </li>
+                <li class="nav-item" id="nav-agenda" onclick="openView('view-agenda', this)">
+                    <i class="ph-bold ph-calendar-check"></i> Agenda Diaria
+                </li>
+                <li class="nav-item" id="nav-tutorial" onclick="openView('view-tutorial', this)">
+                    <i class="ph-bold ph-users-four"></i> Plan Acción Tutorial (PAT)
+                </li>
+                <li class="nav-item" id="nav-memoria" onclick="openView('view-memoria', this)">
+                    <i class="ph-bold ph-chart-pie-slice"></i> Memoria Anual
+                </li>
+                <li class="nav-item" id="nav-acogida" onclick="openView('view-acogida', this)">
+                    <i class="ph-bold ph-hand-waving"></i> Acogida al Orientador
+                </li>
+                <li class="nav-item" id="nav-departamento" onclick="openView('view-departamento', this)">
+                    <i class="ph-bold ph-users-three"></i> Gestión de Dpto.
+                </li>
+                <li class="nav-item" id="nav-bitacora" onclick="openView('view-bitacora', this)">
+                    <i class="ph-bold ph-book-bookmark"></i> Mi Diario / Bitácora
+                </li>
+                <li class="nav-item" id="nav-repositorio" onclick="openView('view-repositorio', this)">
+                    <i class="ph-bold ph-folder-open"></i> Repositorio Dpto.
+                </li>
+                <li class="nav-item" id="nav-protocolos" onclick="openView('view-protocolos', this)">
+                    <i class="ph-bold ph-shield-check"></i> Navegador Jurídico y Protocolos
+                </li>
+                <li class="nav-item" id="nav-seguridad" onclick="openView('view-seguridad', this)" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 0.5rem; padding-top: 1rem;">
+                    <i class="ph-bold ph-lock-key"></i> Seguridad y Custodia
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            
+            <!-- VISTA: Buscador de Casos Clínicos -->
+            <div id="view-search" class="view-section active">
+                <header class="center-header">
+                    <h1>¿Qué necesitas evaluar hoy?</h1>
+                    <p>Describe la sospecha de necesidad educativa. OrientIA te recomendará el protocolo y las pruebas psicométricas oficiales.</p>
+                </header>
+                <div class="search-container">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input type="text" id="case-input" placeholder="Ej: Sospecha de Dislexia en 3º de Primaria..." autocomplete="off">
+                    <button id="btn-search" class="btn-primary">Asesorar Prueba</button>
+                </div>
+                <div id="recommendation-results" class="recommendation-area">
+                    <h3 style="margin-bottom: 1rem; color: var(--accent-secondary);">📋 Plan de Evaluación Recomendado:</h3>
+                    <div class="test-cards">
+                        <div class="test-card" onclick="openView('view-form-prolec', document.getElementById('nav-evaluacion'))">
+                            <div class="test-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;"><i class="ph-fill ph-book-open-text"></i></div>
+                            <div class="test-info">
+                                <h4>PROLEC-R (Batería de Lectura)</h4>
+                                <p>Evaluación de los procesos lectores. Clave para el diagnóstico de Dislexia o TEL.</p>
+                            </div>
+                            <div class="test-action"><i class="ph-bold ph-caret-right"></i></div>
+                        </div>
+                        <div class="test-card" onclick="openView('view-form-wisc', document.getElementById('nav-evaluacion'))">
+                            <div class="test-icon"><i class="ph-fill ph-brain"></i></div>
+                            <div class="test-info">
+                                <h4>WISC-V (Escala de Inteligencia)</h4>
+                                <p>Imprescindible para descartar discapacidad intelectual y evaluar puntos fuertes.</p>
+                            </div>
+                            <div class="test-action"><i class="ph-bold ph-caret-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: Generador WISC-V -->
+            <div id="view-form-wisc" class="view-section">
+                <header style="margin-bottom: 2rem;"><button class="btn-ghost" onclick="openView('view-search', document.getElementById('nav-evaluacion'))"><i class="ph ph-arrow-left"></i> Volver a recomendaciones</button></header>
+                <div class="glass-panel">
+                    <form id="wisc-form" class="ai-form">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--accent-primary);"><i class="ph-bold ph-brain"></i> WISC-V (Escala de Inteligencia de Wechsler para Niños)</h2>
+                        <p style="color: #cbd5e1; margin-bottom: 1.5rem; font-size: 0.9rem;">Introduce las puntuaciones escalares/compuestas para que la IA redacte la interpretación del perfil.</p>
+                        
+                        <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <div class="input-group"><label>CIT (Cociente Intelectual)</label><input type="number" id="wisc-cit" min="40" max="160" required placeholder="Ej: 86"></div>
+                            <div class="input-group"><label>ICV (Comprensión Verbal)</label><input type="number" id="wisc-icv" min="40" max="160" required placeholder="Ej: 95"></div>
+                            <div class="input-group"><label>IVE (Visoespacial)</label><input type="number" id="wisc-ive" min="40" max="160" required placeholder="Ej: 100"></div>
+                            <div class="input-group"><label>IRF (Razonamiento Fluido)</label><input type="number" id="wisc-irf" min="40" max="160" required placeholder="Ej: 90"></div>
+                            <div class="input-group"><label>IMT (Memoria de Trabajo)</label><input type="number" id="wisc-imt" min="40" max="160" required placeholder="Ej: 75"></div>
+                            <div class="input-group"><label>IVP (Velocidad Procesamiento)</label><input type="number" id="wisc-ivp" min="40" max="160" required placeholder="Ej: 80"></div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="margin-top: 2rem; width: 100%; justify-content: center;"><i class="ph-bold ph-magic-wand"></i> Redactar Informe Psicopedagógico</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- VISTA: Generador PROLEC-R -->
+            <div id="view-form-prolec" class="view-section">
+                <header style="margin-bottom: 2rem;"><button class="btn-ghost" onclick="openView('view-search', document.getElementById('nav-evaluacion'))"><i class="ph ph-arrow-left"></i> Volver a recomendaciones</button></header>
+                <div class="glass-panel">
+                    <form id="prolec-form" class="ai-form">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: #10b981;"><i class="ph-bold ph-book-open-text"></i> PROLEC-R (Batería de Evaluación de los Procesos Lectores)</h2>
+                        <p style="color: #cbd5e1; margin-bottom: 1.5rem; font-size: 0.9rem;">Selecciona el nivel de desempeño en cada proceso para generar el informe de Dislexia/Lectoescritura.</p>
+                        
+                        <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+                            <div class="input-group">
+                                <label>Identificación de Letras</label>
+                                <select id="prolec-letras" class="form-input">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Dificultad Leve">Dificultad Leve</option>
+                                    <option value="Dificultad Severa">Dificultad Severa</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Procesos Léxicos (Ruta Fonológica/Visual)</label>
+                                <select id="prolec-lexico" class="form-input">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Dificultad Leve">Dificultad Leve (Lentitud)</option>
+                                    <option value="Dificultad Severa" selected>Dificultad Severa (Sustituciones)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Procesos Sintácticos (Signos de Puntuación)</label>
+                                <select id="prolec-sintactico" class="form-input">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Dificultad Leve">Dificultad Leve</option>
+                                    <option value="Dificultad Severa">Dificultad Severa</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Procesos Semánticos (Comprensión)</label>
+                                <select id="prolec-semantico" class="form-input">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Dificultad Leve" selected>Dificultad Leve</option>
+                                    <option value="Dificultad Severa">Dificultad Severa</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="margin-top: 2rem; width: 100%; justify-content: center; background: linear-gradient(135deg, #10b981, #059669);"><i class="ph-bold ph-magic-wand"></i> Redactar Informe DEA</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RESULTADOS INFORMES -->
+            <div id="shared-results-container">
+                <div class="loading" id="loading-state">
+                    <div class="spinner"></div><p style="color: var(--accent-primary); font-weight: 500;">Generando...</p>
+                </div>
+                <div class="glass-panel results-area" id="results-area">
+                    <div class="report-header">
+                        <h2>Borrador del Informe Oficial</h2>
+                        <div>
+                            <button id="btn-beca" class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); margin-right: 0.5rem; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                                <i class="ph-bold ph-file-pdf"></i> Adaptar Beca NEAE
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-content" id="report-content"></div>
+                </div>
+            </div>
+
+            <!-- VISTA: MIS INFORMES (DASHBOARD FASE 4) -->
+            <div id="view-informes" class="view-section">
+                <header class="center-header" style="text-align: left;">
+                    <h1>Historial de Informes</h1>
+                    <p>Gestión de expedientes recientes generados por la IA.</p>
+                </header>
+                <div class="glass-panel" style="padding: 0;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Expediente</th>
+                                <th>Fecha</th>
+                                <th>Prueba Base</th>
+                                <th>Estado (XADE)</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>EXP-26-042</strong></td>
+                                <td>Hoy, 10:30</td>
+                                <td><span class="badge badge-purple">WISC-V</span></td>
+                                <td><span class="badge badge-green">Exportado</span></td>
+                                <td class="actions-td"><i class="ph ph-file-pdf"></i> <i class="ph ph-pencil-simple"></i></td>
+                            </tr>
+                            <tr>
+                                <td><strong>EXP-26-041</strong></td>
+                                <td>Ayer</td>
+                                <td><span class="badge badge-blue">PROLEC-R</span></td>
+                                <td><span class="badge badge-yellow">Borrador</span></td>
+                                <td class="actions-td"><i class="ph ph-file-pdf"></i> <i class="ph ph-pencil-simple"></i></td>
+                            </tr>
+                            <tr>
+                                <td><strong>EXP-26-040</strong></td>
+                                <td>09/07/2026</td>
+                                <td><span class="badge badge-gray">Protocolo Acoso</span></td>
+                                <td><span class="badge badge-green">Firmado</span></td>
+                                <td class="actions-td"><i class="ph ph-file-pdf"></i> <i class="ph ph-pencil-simple"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VISTA: GESTOR ACI -->
+            <div id="view-aci" class="view-section">
+                <header class="center-header">
+                    <h1>Gestor de ACIs (DIAC)</h1>
+                    <p>Generación automatizada de Adaptaciones Curriculares Individualizadas Significativas.</p>
+                </header>
+                <div class="glass-panel" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                    <i class="ph-fill ph-magic-wand" style="font-size: 4rem; color: #10b981; margin-bottom: 1rem;"></i>
+                    <h2 style="margin-bottom: 1rem;">Asistente de Redacción IA</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 2rem; line-height: 1.6;">OrientIA analiza el nivel de competencia curricular del expediente y redacta automáticamente el documento oficial, modificando criterios de evaluación y proponiendo horas de apoyo PT/AL.</p>
+                    
+                    <button onclick="generateACI()" style="width: 100%; padding: 1rem; border-radius: 0.5rem; border: none; background: linear-gradient(135deg, #10b981 0%, #047857 100%); color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="ph-bold ph-file-plus"></i> Iniciar Generador ACI
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA: ALUMNADO (CRM FASE 4) -->
+            <div id="view-alumnado" class="view-section">
+                <header class="center-header" style="text-align: left; margin-bottom: 1rem;">
+                    <h1>Expedientes de Alumnado (Ciegos)</h1>
+                    <p>Perfiles psicopedagógicos anonimizados según LOPDGDD.</p>
+                </header>
+                
+                <!-- Novedad: Filtro de Custodia Legal a 5 Años -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 2rem; background: rgba(15, 23, 42, 0.4); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <label style="color: var(--accent-secondary); font-size: 0.9rem;"><i class="ph-fill ph-calendar"></i> Curso Académico:</label>
+                        <select style="padding: 0.5rem; border-radius: 0.25rem; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: white; outline: none; cursor: pointer;">
+                            <option value="26-27">Actual (2026/2027)</option>
+                            <option value="25-26">Histórico (2025/2026)</option>
+                            <option value="24-25">Histórico (2024/2025)</option>
+                            <option value="23-24">Histórico (2023/2024)</option>
+                            <option value="22-23">Histórico (2022/2023)</option>
+                        </select>
+                    </div>
+                    <span style="font-size: 0.85rem; color: #10b981; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-bold ph-lock-key"></i> Custodia Legal Automatizada (5 Años)</span>
+                </div>
+                
+                <div class="student-grid">
+                    <!-- Ficha 1 -->
+                    <div class="glass-panel student-card">
+                        <div class="student-header">
+                            <div class="avatar">A.G.M.</div>
+                            <div>
+                                <h3>ID: EXP-26-042</h3>
+                                <p>3º Primaria (Tutor: Marta S.)</p>
+                            </div>
+                        </div>
+                        <div class="student-stats">
+                            <div class="stat"><span class="label">NEAE</span><span class="value">AACC</span></div>
+                            <div class="stat"><span class="label">Últ. Eval</span><span class="value">WISC-V</span></div>
+                        </div>
+                        <div class="chart-mockup">
+                            <div class="bar" style="width: 95%; background: #8b5cf6;"></div>
+                            <div class="bar" style="width: 80%; background: #3b82f6;"></div>
+                            <div class="bar" style="width: 45%; background: #ef4444;"></div>
+                        </div>
+                        <button class="btn-ghost" style="width: 100%; justify-content: center; margin-top: 1rem;" onclick="openDossier('EXP-26-042', 'A.G.M.', 'WISC-V', 'AACC')">Abrir Expediente Completo</button>
+                    </div>
+
+                    <!-- Ficha 2 -->
+                    <div class="glass-panel student-card">
+                        <div class="student-header">
+                            <div class="avatar" style="background: #10b981;">L.R.F.</div>
+                            <div>
+                                <h3>ID: EXP-26-041</h3>
+                                <p>1º ESO (Tutor: Carlos V.)</p>
+                            </div>
+                        </div>
+                        <div class="student-stats">
+                            <div class="stat"><span class="label">NEAE</span><span class="value">Dislexia</span></div>
+                            <div class="stat"><span class="label">Últ. Eval</span><span class="value">PROLEC-R</span></div>
+                        </div>
+                        <div class="chart-mockup">
+                            <div class="bar" style="width: 30%; background: #ef4444;"></div>
+                            <div class="bar" style="width: 40%; background: #f59e0b;"></div>
+                            <div class="bar" style="width: 90%; background: #10b981;"></div>
+                        </div>
+                        <button class="btn-ghost" style="width: 100%; justify-content: center; margin-top: 1rem;" onclick="openDossier('EXP-26-041', 'L.R.F.', 'PROLEC-R', 'Dislexia')">Abrir Expediente Completo</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: ATENCIÓN A FAMILIAS -->
+            <div id="view-familias" class="view-section">
+                <div class="header-banner" style="background: linear-gradient(135deg, #db2777 0%, #9d174d 100%); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2><i class="ph-fill ph-hand-heart"></i> Gestión de Entrevistas Familiares</h2>
+                        <p>Copiloto de IA para estructurar tus reuniones y redactar actas automáticamente.</p>
+                    </div>
+                    <button onclick="generateFamiliasPDF()" style="padding: 0.8rem 1.5rem; border-radius: 0.5rem; border: none; background: white; color: #9d174d; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="ph-bold ph-file-pdf"></i> Generar Acta PDF
+                    </button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                    <!-- Panel Izquierdo: Configuración -->
+                    <!-- Panel Izquierdo: Configuración y Documentos -->
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div class="glass-panel" style="align-self: start;">
+                            <h3 style="color: #f472b6; margin-bottom: 1.5rem;"><i class="ph-bold ph-sliders"></i> Contexto de Reunión</h3>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem;">Expediente (Alumno/a)</label>
+                                <select id="fam-student" class="form-input" style="width: 100%; cursor: pointer;">
+                                    <option value="EXP-26-042">EXP-26-042 (A.G.M.)</option>
+                                    <option value="EXP-26-041">EXP-26-041 (L.R.F.)</option>
+                                    <option value="Otro">Otro alumno nuevo...</option>
+                                </select>
+                            </div>
+
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem;">Motivo Principal de la Entrevista</label>
+                                <select id="fam-reason" class="form-input" style="width: 100%; cursor: pointer;" onchange="updateFamiliasScript()">
+                                    <option value="none">-- Selecciona un motivo --</option>
+                                    <option value="rendimiento">Bajo Rendimiento Académico</option>
+                                    <option value="tdah">Sospecha Clínica (TDAH / TEA)</option>
+                                    <option value="conducta">Problemas de Conducta</option>
+                                    <option value="absentismo">Absentismo Escolar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Nuevo Panel: Repositorio Legal -->
+                        <div class="glass-panel" style="align-self: start;">
+                            <h3 style="color: #60a5fa; margin-bottom: 1rem;"><i class="ph-bold ph-folder-open"></i> Documentación Legal</h3>
+                            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1.5rem;">Modelos oficiales (Xunta de Galicia). Se autocompletarán con los datos del expediente seleccionado arriba.</p>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                <button onclick="generateLegalDoc('evaluacion')" class="btn-ghost" style="text-align: left; padding: 0.8rem; font-size: 0.9rem; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                    <i class="ph-bold ph-file-text" style="color: #60a5fa;"></i> Consentimiento Eval. Psicopedagógica
+                                </button>
+                                <button onclick="generateLegalDoc('salud_mental')" class="btn-ghost" style="text-align: left; padding: 0.8rem; font-size: 0.9rem; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                    <i class="ph-bold ph-heartbeat" style="color: #60a5fa;"></i> Derivación Salud Mental (USMIJ)
+                                </button>
+                                <button onclick="generateLegalDoc('aci')" class="btn-ghost" style="text-align: left; padding: 0.8rem; font-size: 0.9rem; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                    <i class="ph-bold ph-book-open" style="color: #60a5fa;"></i> Conformidad Adaptación (ACI)
+                                </button>
+                                <button onclick="generateLegalDoc('pdc')" class="btn-ghost" style="text-align: left; padding: 0.8rem; font-size: 0.9rem; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                    <i class="ph-bold ph-student" style="color: #60a5fa;"></i> Derivación Diversificación / FP Básica
+                                </button>
+                                <button onclick="generateLegalDoc('dictamen')" class="btn-ghost" style="text-align: left; padding: 0.8rem; font-size: 0.9rem; border: 1px solid rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.05);">
+                                    <i class="ph-bold ph-scales" style="color: #a78bfa;"></i> Dictamen de Escolarización (Propuesta)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Derecho: Copiloto y Notas -->
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div class="glass-panel">
+                            <h3 style="color: var(--text-primary); margin-bottom: 1rem;"><i class="ph-bold ph-robot"></i> Asistente de Entrevista (IA)</h3>
+                            <div id="fam-script-container" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.5rem; padding: 1.5rem; color: #94a3b8; min-height: 150px;">
+                                <i class="ph-thin ph-magic-wand" style="font-size: 2rem; margin-bottom: 1rem; display: block; opacity: 0.5;"></i>
+                                Selecciona un motivo en el panel izquierdo para que la IA genere el protocolo de preguntas clave...
+                            </div>
+                        </div>
+
+                        <div class="glass-panel">
+                            <h3 style="color: var(--text-primary); margin-bottom: 1rem;"><i class="ph-bold ph-pencil-line"></i> Conclusiones y Acuerdos</h3>
+                            <textarea id="fam-notes" class="form-input" style="width: 100%; height: 150px; resize: vertical;" placeholder="Escribe aquí los acuerdos tomados con la familia, compromisos de mejora, o datos relevantes obtenidos..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: PROTOCOLOS XUNTA -->
+            <div id="view-protocolos" class="view-section">
+                <header class="center-header">
+                    <h1>Navegador Jurídico y Protocolos</h1>
+                    <p>Guías paso a paso con normativa actualizada (Xunta de Galicia / LOPDGDD)</p>
+                </header>
+                <div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <label for="protocol-selector" style="display: block; margin-bottom: 0.5rem; color: var(--accent-secondary); font-weight: bold;">Selecciona el marco de actuación:</label>
+                        <select id="protocol-selector" style="width: 100%; padding: 1rem; border-radius: 0.5rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white; font-size: 1rem; outline: none; cursor: pointer;">
+                            <optgroup label="Urgencias y Convivencia">
+                                <option value="acoso">Prevención y Detección de Acoso Escolar</option>
+                                <option value="maltrato">Maltrato Infantil y Abuso Sexual</option>
+                                <option value="suicidio">Riesgo Suicida Infanto-Juvenil</option>
+                                <option value="absentismo">Control de Absentismo Escolar</option>
+                                <option value="sanidad">Urgencias Sanitarias (Diabetes/Epilepsia)</option>
+                                <option value="hospital">Atención Educativa Domiciliaria/Hospitalaria</option>
+                                <option value="genero">Identidad de Género e Igualdad</option>
+                                <option value="violencia">Violencia de Género</option>
+                                <option value="convivencia">Plan de Convivencia</option>
+                                <option value="corrector">Procedimiento Corrector</option>
+                                <option value="movil">Uso del Teléfono Móvil</option>
+                            </optgroup>
+                            <optgroup label="Atención a la Diversidad">
+                                <option value="aacc">Altas Capacidades (AACC)</option>
+                                <option value="temprana">Atención Temprana</option>
+                                <option value="emocional">Benestar Emocional</option>
+                                <option value="auditiva">Discapacidad Auditiva</option>
+                                <option value="dislexia">Dislexia (Protocolo DEA)</option>
+                                <option value="down">Síndrome de Down</option>
+                                <option value="tdah">TDAH</option>
+                                <option value="tea">TEA</option>
+                            </optgroup>
+                            <optgroup label="Normativa Legal y Currículo (Galicia)">
+                                <option value="orden24jul1998">Orden 24/07/1998 (Organización DO)</option>
+                                <option value="circular102010">Circular 10/2010 (Funcionamiento DO)</option>
+                                <option value="circular182007">Circular 18/2007 (NEAE)</option>
+                                <option value="orden8sep2021">Orden 8/09/2021 (Atención Diversidad)</option>
+                                <option value="decreto1201998">Decreto 120/1998 (Orientación)</option>
+                                <option value="currInfantil">Decreto 150/2022 (Currículo Infantil)</option>
+                                <option value="currPrimaria">Decreto 155/2022 (Currículo Primaria)</option>
+                                <option value="currEso">Decreto 156/2022 (Currículo ESO)</option>
+                                <option value="currBach">Decreto 157/2022 (Currículo Bachillerato)</option>
+                                <option value="lopd">Protección de Datos (LOPDGDD)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <h2 id="protocol-title" style="color: white; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">Protección de Datos (LOPDGDD) en Centros</h2>
+                    
+                    <div id="protocol-timeline" class="timeline">
+                        <!-- Se llena con JS -->
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- VISTA: BANCO DUA -->
+            <div id="view-dua" class="view-section">
+                <header class="center-header">
+                    <h1>Banco de Recursos DUA</h1>
+                    <p>Pautas metodológicas basadas en el marco CAST (Ref: C. Alba Pastor / C. Elizondo)</p>
+                </header>
+                <div class="glass-panel" style="max-width: 900px; margin: 0 auto; border-left: 4px solid #10b981;">
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <label for="dua-selector" style="display: block; margin-bottom: 0.5rem; color: var(--accent-secondary); font-weight: bold;">Selecciona la Necesidad Educativa (NEAE):</label>
+                        <select id="dua-selector" style="width: 100%; padding: 1rem; border-radius: 0.5rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white; font-size: 1rem; outline: none; cursor: pointer;">
+                            <option value="tdah">TDAH (Déficit de Atención e Hiperactividad)</option>
+                            <option value="tea">TEA (Trastorno del Espectro Autista)</option>
+                            <option value="dislexia">DEA (Dislexia / Lectoescritura)</option>
+                            <option value="aacc">AACC (Altas Capacidades Intelectuales)</option>
+                            <option value="down">Síndrome de Down (Discapacidad Intelectual)</option>
+                        </select>
+                    </div>
+
+                    <h2 id="dua-title" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; color: white;">
+                        <i class="ph-fill ph-student"></i> Ficha DUA: TDAH
+                    </h2>
+                    
+                    <div id="dua-content">
+                        <!-- Se llena con JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: MEMORIA ANUAL (Fase 10) -->
+            <div id="view-memoria" class="view-section">
+                <div class="header-banner" style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%);">
+                    <h2><i class="ph-fill ph-chart-pie-slice"></i> Dashboard y Memoria Anual</h2>
+                    <p>Métricas del curso y generación automática de la Memoria final para Inspección.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #3b82f6;">42</div>
+                        <div class="stat-label">Evaluaciones Psicopedagógicas</div>
+                        <i class="ph-bold ph-brain" style="position:absolute; right: 1rem; top: 1rem; font-size: 2rem; color: rgba(59, 130, 246, 0.2);"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #ef4444;">8</div>
+                        <div class="stat-label">Protocolos Oficiales Abiertos</div>
+                        <i class="ph-bold ph-warning-circle" style="position:absolute; right: 1rem; top: 1rem; font-size: 2rem; color: rgba(239, 68, 68, 0.2);"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #10b981;">14</div>
+                        <div class="stat-label">Adaptaciones (ACIs) Gestionadas</div>
+                        <i class="ph-bold ph-files" style="position:absolute; right: 1rem; top: 1rem; font-size: 2rem; color: rgba(16, 185, 129, 0.2);"></i>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="text-align: center;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--accent-secondary);">Documentación Oficial y ROrienta</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                        OrientIA recopilará todos los datos estadísticos y los estructurará automáticamente en los apartados exactos que requiere la aplicación <strong>ROrienta</strong> de la Consellería, ahorrando semanas de volcado manual de datos.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; max-width: 600px; margin: 0 auto;">
+                        <button onclick="generateMemoria()" style="flex: 1; padding: 1rem; border-radius: 0.5rem; border: none; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; font-weight: bold; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                            <i class="ph-bold ph-printer"></i> Generar Memoria PDF
+                        </button>
+                        <button onclick="generateMemoria()" style="flex: 1; padding: 1rem; border-radius: 0.5rem; border: 2px solid #8b5cf6; background: rgba(15, 23, 42, 0.8); color: white; font-weight: bold; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background 0.2s ease;" onmouseover="this.style.background='rgba(139, 92, 246, 0.3)'" onmouseout="this.style.background='rgba(15, 23, 42, 0.8)'">
+                            <i class="ph-bold ph-export"></i> Exportar a ROrienta
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: AGENDA DIARIA (Fase 15) -->
+            <div id="view-agenda" class="view-section">
+                <div class="header-banner" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2><i class="ph-fill ph-calendar-check"></i> Agenda Diaria</h2>
+                        <p>Gestiona tus revisiones, llamadas y reuniones. Todo se guarda automáticamente en tu navegador.</p>
+                    </div>
+                    <button id="btn-export-agenda" onclick="exportAgendaToEmail()" style="padding: 0.8rem 1.5rem; border-radius: 0.5rem; border: none; background: white; color: #047857; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="ph-bold ph-envelope-simple"></i> Enviar al Correo
+                    </button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                    <!-- Panel de Añadir Tarea -->
+                    <div class="glass-panel" style="align-self: start;">
+                        <h3 style="color: #10b981; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-bold ph-plus-circle"></i> Nueva Tarea</h3>
+                        
+                        <form id="agenda-form" onsubmit="addAgendaTask(event)">
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">¿Qué tienes que hacer?</label>
+                                <input type="text" id="agenda-title" class="form-input" placeholder="Ej: Llamar a Servicios Sociales" required style="width: 100%;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">Tipo de Tarea</label>
+                                <select id="agenda-type" class="form-input" style="width: 100%; cursor: pointer;">
+                                    <option value="llamada">📞 Llamada Telefónica</option>
+                                    <option value="reunion">👥 Reunión Familias/Tutores</option>
+                                    <option value="revision">📝 Revisión Psicopedagógica</option>
+                                    <option value="burocracia">📁 Trámite Burocrático</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">Fecha y Hora</label>
+                                <input type="datetime-local" id="agenda-datetime" class="form-input" required style="width: 100%;">
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; background: #10b981; border-color: #10b981;"><i class="ph-bold ph-calendar-plus"></i> Agendar Tarea</button>
+                        </form>
+                    </div>
+
+                    <!-- Panel de Lista de Tareas / Calendario -->
+                    <div class="glass-panel" style="display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <div style="display: flex; gap: 1rem;">
+                                <button id="btn-view-list" onclick="switchAgendaView('list')" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-weight: bold;"><i class="ph-bold ph-list-checks"></i> Vista Hoy</button>
+                                <button id="btn-view-cal" onclick="switchAgendaView('cal')" style="background: transparent; color: #94a3b8; border: 1px solid transparent; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s;"><i class="ph-bold ph-calendar-blank"></i> Todo el Mes</button>
+                            </div>
+                            <span style="font-size: 0.8rem; color: #94a3b8;"><i class="ph-bold ph-info"></i> Auto-guardado local</span>
+                        </div>
+
+                        <!-- VISTA: LISTA DE HOY -->
+                        <div id="agenda-list-view" style="flex-grow: 1;">
+                            <div id="agenda-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <!-- Las tareas se inyectarán aquí con JS -->
+                            </div>
+                            
+                            <div id="agenda-empty" style="display: none; text-align: center; padding: 3rem; color: #64748b;">
+                                <i class="ph-thin ph-coffee" style="font-size: 4rem; margin-bottom: 1rem; color: #475569;"></i>
+                                <p>¡Día libre! No tienes tareas pendientes agendadas.</p>
+                            </div>
+                        </div>
+
+                        <!-- VISTA: CALENDARIO MENSUAL -->
+                        <div id="agenda-cal-view" style="display: none; flex-grow: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                <button onclick="changeMonth(-1)" style="background: none; border: none; color: white; cursor: pointer; padding: 0.5rem;"><i class="ph-bold ph-caret-left" style="font-size: 1.5rem;"></i></button>
+                                <h3 id="calendar-month-year" style="color: white; margin: 0;">Agosto 2026</h3>
+                                <button onclick="changeMonth(1)" style="background: none; border: none; color: white; cursor: pointer; padding: 0.5rem;"><i class="ph-bold ph-caret-right" style="font-size: 1.5rem;"></i></button>
+                            </div>
+                            
+                            <div class="calendar-grid-header">
+                                <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+                            </div>
+                            <div id="calendar-grid" class="calendar-grid">
+                                <!-- JS inyectará los días -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: PLAN DE ACCIÓN TUTORIAL (Fase 13 y 14) -->
+            <div id="view-tutorial" class="view-section">
+                <div class="header-banner" style="background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);">
+                    <h2><i class="ph-fill ph-users-four"></i> Plan de Acción Tutorial (PAT) Inteligente</h2>
+                    <p>Selecciona un Eje de Actuación y OrientIA adaptará tu Agenda y sugerirá actividades preventivas.</p>
+                </div>
+
+                <div style="margin-bottom: 2rem; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                    <label style="display: block; color: var(--accent-secondary); font-weight: bold; margin-bottom: 0.5rem;">Eje Temático del PAT:</label>
+                    <select id="pat-eje-selector" class="form-input" style="width: 100%; font-size: 1.1rem; cursor: pointer;">
+                        <option value="convivencia">Eje 1: Prevención, Convivencia y Resolución de Conflictos</option>
+                        <option value="academica">Eje 2: Orientación Académica y Profesional</option>
+                        <option value="aprender">Eje 3: Enseñar a Pensar y Aprender (Técnicas de Estudio)</option>
+                        <option value="salud">Eje 4: Bienestar Emocional y Promoción de la Salud</option>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem;">
+                    <!-- AGENDA EXTERNA DINÁMICA -->
+                    <div class="glass-panel" style="align-self: start;">
+                        <h3 style="color: #6366f1; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-bold ph-address-book"></i> Agenda Recomendada</h3>
+                        
+                        <div id="pat-agenda-container">
+                            <!-- JS inyectará aquí los contactos -->
+                        </div>
+                    </div>
+
+                    <!-- PLANIFICADOR PAT DINÁMICO -->
+                    <div class="glass-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 style="color: var(--accent-primary); display: flex; align-items: center; gap: 0.5rem;"><i class="ph-bold ph-calendar-check"></i> Planificador de Actividades</h3>
+                            <span id="pat-save-status" style="font-size: 0.8rem; color: #10b981; display: flex; align-items: center; gap: 0.3rem;"><i class="ph-bold ph-cloud-check"></i> Auto-Guardado</span>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">Nombre de la Actividad / Taller</label>
+                            <input type="text" id="pat-actividad" class="form-input" style="width: 100%; border-radius: 0.5rem;">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">Grupos Destinatarios</label>
+                                <input type="text" id="pat-grupos" class="form-input" style="width: 100%; border-radius: 0.5rem;">
+                            </div>
+                            <div>
+                                <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">Entidad/Profesional Externo</label>
+                                <input type="text" id="pat-entidad" class="form-input" style="width: 100%; border-radius: 0.5rem;">
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">Objetivos de la Intervención</label>
+                            <textarea id="pat-objetivos" class="form-input" rows="3" style="width: 100%; border-radius: 0.5rem; resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; color: #cbd5e1; margin-bottom: 0.5rem; font-size: 0.9rem;">Evaluación y Resultados</label>
+                            <textarea id="pat-resultados" class="form-input" rows="3" placeholder="Anota los resultados tras realizar la actividad..." style="width: 100%; border-radius: 0.5rem; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: SEGURIDAD Y CUSTODIA LOPD (Fase 12) -->
+            <div id="view-seguridad" class="view-section">
+                <div class="header-banner" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid #334155;">
+                    <h2><i class="ph-fill ph-lock-key"></i> Seguridad y Custodia LOPDGDD</h2>
+                    <p>Arquitectura Zero-Knowledge: Tú mantienes el control físico absoluto de los expedientes.</p>
+                </div>
+
+                <div class="glass-panel" style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div style="display: flex; align-items: flex-start; gap: 1.5rem; background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #10b981;">
+                        <i class="ph-bold ph-shield-check" style="font-size: 3rem; color: #10b981;"></i>
+                        <div>
+                            <h3 style="color: #10b981; margin-bottom: 0.5rem;">Arquitectura Local-First</h3>
+                            <p style="color: #cbd5e1; line-height: 1.6;">
+                                OrientIA <strong>no almacena</strong> diagnósticos clínicos, ACIs ni historiales de alumnos en servidores externos ni en la nube. OrientIA funciona únicamente como un procesador lógico en la memoria RAM de este navegador. La privacidad del alumnado está garantizada por diseño (Privacy by Design).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: flex-start; gap: 1.5rem; background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #3b82f6;">
+                        <i class="ph-bold ph-folder-lock" style="font-size: 3rem; color: #3b82f6;"></i>
+                        <div>
+                            <h3 style="color: #3b82f6; margin-bottom: 0.5rem;">Extracción y Custodia Física</h3>
+                            <p style="color: #cbd5e1; line-height: 1.6;">
+                                Para cumplir con la normativa de Inspección, debes realizar una extracción física al finalizar la jornada. Este proceso empaqueta toda la base de datos de tu departamento en un archivo fuertemente cifrado (<strong>.vault</strong>) que se descargará y guardará <strong>exclusivamente en el disco duro seguro de tu centro educativo</strong> o servidor de la Consellería.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 1rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <button onclick="downloadVault()" style="padding: 1.2rem 2.5rem; border-radius: 0.5rem; border: none; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(16, 185, 129, 0.5)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(16, 185, 129, 0.3)'">
+                            <i class="ph-bold ph-download-simple" style="font-size: 1.3rem;"></i> Descargar Bóveda de Datos (Cifrado AES-256)
+                        </button>
+                        <p id="vault-status" style="margin-top: 1rem; color: #10b981; font-size: 0.9rem; font-family: monospace; display: none;">
+                            <i class="ph-bold ph-spinner" style="animation: spin 1s linear infinite; margin-right: 0.5rem;"></i> Empaquetando y cifrando datos...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL LATERAL: DOSSIER INTERACTIVO -->
+            <div id="dossier-panel" class="offcanvas-panel">
+                <div class="dossier-header">
+                    <div>
+                        <h2 id="dossier-title">Expediente</h2>
+                        <p id="dossier-subtitle">Cargando...</p>
+                    </div>
+                    <button class="btn-close" onclick="closeDossier()"><i class="ph ph-x"></i></button>
+                </div>
+                <div class="dossier-body">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="color: var(--accent-secondary); margin: 0;">Evolución Cognitiva Longitudinal</h3>
+                        <button onclick="generateDictamen()" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.25rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="ph-bold ph-scales"></i> Emitir Dictamen de Escolarización
+                        </button>
+                    </div>
+                    <div class="dossier-chart" style="margin-bottom: 2rem;">
+                        <svg viewBox="0 0 400 150" class="chart-svg">
+                            <!-- Background Grid -->
+                            <line x1="50" y1="20" x2="350" y2="20" stroke="rgba(255,255,255,0.1)"></line>
+                            <line x1="50" y1="60" x2="350" y2="60" stroke="rgba(255,255,255,0.1)"></line>
+                            <line x1="50" y1="100" x2="350" y2="100" stroke="rgba(255,255,255,0.1)"></line>
+                            <line x1="50" y1="140" x2="350" y2="140" stroke="rgba(255,255,255,0.3)"></line>
+                            
+                            <!-- Labels -->
+                            <text x="40" y="25" fill="#cbd5e1" font-size="12" text-anchor="end">130</text>
+                            <text x="40" y="65" fill="#cbd5e1" font-size="12" text-anchor="end">100</text>
+                            <text x="40" y="105" fill="#cbd5e1" font-size="12" text-anchor="end">70</text>
+
+                            <!-- Data Line & Points -->
+                            <polyline fill="none" stroke="#10b981" stroke-width="3" points="80,120 180,90 280,40 330,30" style="filter: drop-shadow(0 0 5px rgba(16,185,129,0.5));" />
+                            <circle cx="80" cy="120" r="5" fill="#10b981" />
+                            <circle cx="180" cy="90" r="5" fill="#10b981" />
+                            <circle cx="280" cy="40" r="5" fill="#10b981" />
+                            <circle cx="330" cy="30" r="5" fill="#10b981" />
+
+                            <text x="80" y="155" fill="#cbd5e1" font-size="12" text-anchor="middle">2023</text>
+                            <text x="180" y="155" fill="#cbd5e1" font-size="12" text-anchor="middle">2024</text>
+                            <text x="280" y="155" fill="#cbd5e1" font-size="12" text-anchor="middle">2025</text>
+                            <text x="330" y="155" fill="#cbd5e1" font-size="12" text-anchor="middle">2026</text>
+                        </svg>
+                        <p style="text-align: center; font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">Índice de Rendimiento con Adaptación (PT/AL)</p>
+                    </div>
+
+                    <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">Intervención Metodológica DUA</h3>
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                        <div style="background: rgba(139, 92, 246, 0.1); border-left: 3px solid #8b5cf6; padding: 1rem; border-radius: 0.5rem;">
+                            <h4 style="color: #c4b5fd; margin-bottom: 0.5rem;"><i class="ph-bold ph-game-controller"></i> Gamificación</h4>
+                            <p style="font-size: 0.9rem; color: #cbd5e1;">Se utiliza un sistema de economía de fichas ("ClassDojo") para reforzar conductas positivas de atención. Recompensa canjeable los viernes.</p>
+                        </div>
+                        <div style="background: rgba(59, 130, 246, 0.1); border-left: 3px solid #3b82f6; padding: 1rem; border-radius: 0.5rem;">
+                            <h4 style="color: #93c5fd; margin-bottom: 0.5rem;"><i class="ph-bold ph-users-three"></i> Aprendizaje Cooperativo</h4>
+                            <p style="font-size: 0.9rem; color: #cbd5e1;">Asume el rol de "Secretario" en grupos de 4 para fomentar la estructuración escrita, que es su principal barrera.</p>
+                        </div>
+                        <div style="background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; padding: 1rem; border-radius: 0.5rem;">
+                            <h4 style="color: #fcd34d; margin-bottom: 0.5rem;"><i class="ph-bold ph-heart"></i> Regulación Emocional y Conducta</h4>
+                            <p style="font-size: 0.9rem; color: #cbd5e1;">Dispone de una "Tarjeta de Tiempo Fuera" (Time-Out positivo) autogestionada para prevenir disrupciones cuando siente sobrecarga sensorial o frustración.</p>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #10b981; margin-bottom: 1rem;">Timeline Histórico</h3>
+                    <div class="timeline" style="margin-left: 0;">
+                        <div class="timeline-step done">
+                            <div class="step-indicator"><i class="ph-bold ph-check"></i></div>
+                            <div class="step-content">
+                                <h4>Sep 2023: Detección Inicial</h4>
+                                <p>Sospecha NEAE detectada por tutora.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step done">
+                            <div class="step-indicator"><i class="ph-bold ph-check"></i></div>
+                            <div class="step-content">
+                                <h4>Oct 2024: Derivación y DUA</h4>
+                                <p>Derivación clínica y pautas DUA en el aula.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step done" style="cursor:pointer;" onclick="generateACI()" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                            <div class="step-indicator" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%); border-color: #10b981;"><i class="ph-bold ph-file-text" style="color: white;"></i></div>
+                            <div class="step-content">
+                                <h4>Sep 2025: DIAC / ACI Activa</h4>
+                                <p>Desfase de 2 años. <span style="color: #10b981; font-weight: bold;">[Clic para ver Documento Oficial]</span></p>
+                            </div>
+                        </div>
+                        <div class="timeline-step active">
+                            <div class="step-indicator">4</div>
+                            <div class="step-content">
+                                <h4>Oct 2026: Reevaluación Actual</h4>
+                                <p>Progreso significativo. Se mantiene apoyo PT parcial.</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div> <!-- Closes dossier-panel -->
+            <!-- VISTA: Plan de Acogida al Orientador -->
+            <div id="view-acogida" class="view-section">
+                <header class="center-header" style="margin-bottom: 2rem;">
+                    <h1><i class="ph-fill ph-hand-waving"></i> Plan de Aterrizaje</h1>
+                    <p>Contexto del centro, urgencias y primeros pasos para orientadores recién llegados.</p>
+                </header>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <!-- Columna Izquierda: Checklist y POAT -->
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        
+                        <div class="glass-panel" style="background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981;">
+                            <h2 style="font-size: 1.1rem; color: #10b981; margin-bottom: 1rem;"><i class="ph-bold ph-check-square-offset"></i> Tus Primeros 15 Días</h2>
+                            <ul style="list-style: none; padding: 0; color: #cbd5e1; display: flex; flex-direction: column; gap: 0.8rem;">
+                                <li><label style="display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer;"><input type="checkbox" style="margin-top: 4px;"> <span>Solicitar acta de traspaso o Memoria Anual del curso pasado a Jefatura.</span></label></li>
+                                <li><label style="display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer;"><input type="checkbox" style="margin-top: 4px;"> <span>Revisar protocolos abiertos: Acoso escolar, Riesgo Suicida, Absentismo.</span></label></li>
+                                <li><label style="display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer;"><input type="checkbox" style="margin-top: 4px;"> <span>Listar alumnado con NEAE de nuevo ingreso y DIACs activos.</span></label></li>
+                                <li><label style="display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer;"><input type="checkbox" style="margin-top: 4px;"> <span>Reunión de coordinación inicial con PT y AL (Fijar horarios).</span></label></li>
+                                <li><label style="display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer;"><input type="checkbox" style="margin-top: 4px;"> <span>Elaborar y presentar el POAT (Plan de Orientación y Acción Tutorial).</span></label></li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel">
+                            <h2 style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 1rem;"><i class="ph-bold ph-files"></i> Generador de POAT Base</h2>
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">OrientIA redactará un esqueleto oficial del POAT basado en el calendario y la normativa de la Xunta para que lo presentes rápidamente a Inspección.</p>
+                            <button onclick="window.generatePOAT()" class="btn-primary" style="width: 100%; justify-content: center;"><i class="ph-bold ph-magic-wand"></i> Generar POAT Automático</button>
+                        </div>
+
+                        <div class="glass-panel" style="background: rgba(15, 23, 42, 0.8);">
+                            <h2 style="font-size: 1.1rem; color: var(--accent-secondary); margin-bottom: 1rem;"><i class="ph-bold ph-calendar-check"></i> Actuaciones por Trimestre (Guía Rápida)</h2>
+                            <div style="font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 1rem;">
+                                <div>
+                                    <h3 style="color: #3b82f6; font-size: 0.95rem; margin-bottom: 0.3rem;"><i class="ph-fill ph-caret-right"></i> 1º Trimestre (Oct - Dic)</h3>
+                                    <ul style="padding-left: 1.2rem; color: #94a3b8; margin: 0; display: flex; flex-direction: column; gap: 0.2rem;">
+                                        <li>Proponer a la CCP plan de acción tutorial, atención a diversidad y convivencia.</li>
+                                        <li>Evaluaciones Iniciales y redacción de informes (ajuste de MAD/DIACs).</li>
+                                        <li>Atención a NEAE de nuevo ingreso y pautas al profesorado.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 style="color: #f59e0b; font-size: 0.95rem; margin-bottom: 0.3rem;"><i class="ph-fill ph-caret-right"></i> 2º Trimestre (Ene - Mar)</h3>
+                                    <ul style="padding-left: 1.2rem; color: #94a3b8; margin: 0; display: flex; flex-direction: column; gap: 0.2rem;">
+                                        <li>Revisión de MAD tras resultados de la 1ª evaluación.</li>
+                                        <li>Charlas de Orientación Académico-Profesional (POAP): Accesos a FP, Universidad.</li>
+                                        <li>Seguimiento de alumnos en riesgo de abandono escolar y prevención.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 style="color: #10b981; font-size: 0.95rem; margin-bottom: 0.3rem;"><i class="ph-fill ph-caret-right"></i> 3º Trimestre (Abr - Jun)</h3>
+                                    <ul style="padding-left: 1.2rem; color: #94a3b8; margin: 0; display: flex; flex-direction: column; gap: 0.2rem;">
+                                        <li>Jornadas de Tránsito: coordinación con colegios adscritos (llegada de Primaria a ESO).</li>
+                                        <li>Consejos Orientadores (FP Básica, PDC, Bachillerato).</li>
+                                        <li>Elaboración de la Memoria Anual del Departamento.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Contexto del Centro -->
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div class="glass-panel" style="background: rgba(15, 23, 42, 0.8);">
+                            <h2 style="font-size: 1.1rem; color: var(--accent-secondary); margin-bottom: 1rem;"><i class="ph-bold ph-buildings"></i> Radiografía del Centro</h2>
+                            <div style="font-size: 0.9rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 0.5rem;">
+                                <p><strong>IES/CEIP:</strong> Ejemplo de Centro</p>
+                                <p><strong>Entorno Geográfico:</strong> Semi-urbano / Zona de expansión</p>
+                                <p><strong>Entorno Sociolaboral:</strong> Nivel socioeconómico medio-bajo. Alta tasa de empleo en sector servicios y pequeña industria local. Varias familias receptoras de ayudas sociales (RISGA).</p>
+                                <p><strong>Tipología de Familias:</strong> Alta incidencia de familias monoparentales y reconstituidas. Porcentaje significativo de alumnado con familias de origen migrante (necesidad de mediación cultural).</p>
+                                <p><strong>Planes Institucionales Vigentes:</strong></p>
+                                <ul style="padding-left: 1.5rem; margin-top: 0.2rem; color: #94a3b8; margin-bottom: 0.5rem;">
+                                    <li>PROA+ (Refuerzo Educativo)</li>
+                                    <li>Plan de Convivencia (Protocolo de Acoso Activo)</li>
+                                    <li>Igualdad: 21 Días polo Galego</li>
+                                </ul>
+                                <p><strong>Redes y Colaboraciones Externas:</strong></p>
+                                <ul style="padding-left: 1.5rem; margin-top: 0.2rem; color: #94a3b8;">
+                                    <li><strong>Servicios Sociales:</strong> Trabajadora Social del Concello (Marta - Derivación casos de absentismo/RISGA).</li>
+                                    <li><strong>Salud Mental:</strong> USMIA (Unidad de Salud Mental Infanto-Juvenil). Contacto fluido para casos graves.</li>
+                                    <li><strong>Asociaciones del 3º Sector:</strong> Colaboración activa con Federación Autismo Galicia y Asociación Síndrome de Down para apoyo y orientación familiar.</li>
+                                    <li><strong>Tránsito/Red Educativa:</strong> CEIPs adscritos de la zona para evaluación inicial, y Centros Integrados de FP (CIFP) para orientación vocacional.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel" style="background: rgba(15, 23, 42, 0.8);">
+                            <h2 style="font-size: 1.1rem; color: var(--accent-secondary); margin-bottom: 1rem;"><i class="ph-bold ph-chart-pie-slice"></i> Censo y Necesidades de Apoyo</h2>
+                            <div style="font-size: 0.9rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 0.8rem;">
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
+                                    <span><strong>Total Alumnado:</strong></span>
+                                    <span style="color: white; font-weight: bold;">450</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
+                                    <span><strong>Alumnado Extranjero / PROA:</strong></span>
+                                    <span style="color: #f59e0b; font-weight: bold;">42 (9.3%)</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
+                                    <span><strong>Alumnado NEAE (Total):</strong></span>
+                                    <span style="color: #10b981; font-weight: bold;">58 (12.8%)</span>
+                                </div>
+                                <div style="padding-left: 1rem; border-left: 2px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 0.3rem; margin-top: -0.3rem;">
+                                    <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.85rem;">
+                                        <span>Adaptación Curricular Significativa (ACIS):</span>
+                                        <span>12</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.85rem;">
+                                        <span>Altas Capacidades Intelectuales:</span>
+                                        <span>3</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.85rem;">
+                                        <span>Trastorno del Espectro Autista (TEA):</span>
+                                        <span>5</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 0.85rem;">
+                                        <span>Dificultades Específicas (DEA) / TDAH:</span>
+                                        <span>38</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel" style="background: rgba(15, 23, 42, 0.8);">
+                            <h2 style="font-size: 1.1rem; color: var(--accent-secondary); margin-bottom: 1rem;"><i class="ph-bold ph-address-book"></i> Quién es Quién</h2>
+                            <div style="font-size: 0.9rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 0.8rem;">
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
+                                    <span><strong>Jefatura:</strong> Marta G.</span>
+                                    <span style="color: #94a3b8;">Ext 2</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
+                                    <span><strong>PT:</strong> Carlos R.</span>
+                                    <span style="color: #94a3b8;">Aula 104</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
+                                    <span><strong>AL:</strong> Laura P.</span>
+                                    <span style="color: #94a3b8;">Aula 105</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span><strong>Trabajador Social:</strong> Serv. Concello</span>
+                                    <span style="color: #94a3b8;">986...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: Gestión del Departamento -->
+            <div id="view-departamento" class="view-section">
+                <header class="center-header" style="margin-bottom: 2rem;">
+                    <h1><i class="ph-fill ph-users-three"></i> Gestión de Departamento</h1>
+                    <p>Coordinación, seguimiento de casos y agendamiento para especialistas de PT y AL.</p>
+                </header>
+
+                <div style="display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; margin-bottom: 2rem;">
+                    
+                    <!-- Columna Izquierda: Directorio del Equipo -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="glass-panel" style="background: rgba(59, 130, 246, 0.05); border-left: 4px solid #3b82f6;">
+                            <h2 style="font-size: 1.1rem; color: #3b82f6; margin-bottom: 1rem;"><i class="ph-bold ph-identification-badge"></i> Nuestro Equipo</h2>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <!-- Miembro 1 -->
+                                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: rgba(15, 23, 42, 0.8); border-radius: 0.5rem;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; color: white;">A</div>
+                                    <div>
+                                        <div style="color: white; font-weight: bold; font-size: 0.9rem;">Almudena</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;">Jefatura de Orientación</div>
+                                    </div>
+                                </div>
+                                <!-- Miembro 2 -->
+                                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: rgba(15, 23, 42, 0.8); border-radius: 0.5rem; border: 1px solid rgba(16, 185, 129, 0.3);">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #10b981; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; color: white;">P</div>
+                                    <div>
+                                        <div style="color: white; font-weight: bold; font-size: 0.9rem;">Carlos R.</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;">PT (Pedagogía Terapéutica)</div>
+                                    </div>
+                                </div>
+                                <!-- Miembro 3 -->
+                                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: rgba(15, 23, 42, 0.8); border-radius: 0.5rem; border: 1px solid rgba(139, 92, 246, 0.3);">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #8b5cf6; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; color: white;">A</div>
+                                    <div>
+                                        <div style="color: white; font-weight: bold; font-size: 0.9rem;">Laura P.</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;">AL (Audición y Lenguaje)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Panel de Seguimiento (Kanban Visual) -->
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <h2 style="font-size: 1.2rem; color: white;"><i class="ph-bold ph-kanban"></i> Panel de Seguimiento Semanal</h2>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            
+                            <!-- Columna PT -->
+                            <div class="glass-panel" style="min-height: 400px; padding: 1rem;">
+                                <h3 style="color: #10b981; font-size: 1rem; border-bottom: 1px solid rgba(16,185,129,0.3); padding-bottom: 0.5rem; margin-bottom: 1rem; text-align: center;">Área PT</h3>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="background: rgba(15, 23, 42, 0.9); padding: 1rem; border-radius: 0.5rem; border-left: 3px solid #f59e0b;">
+                                        <div style="font-size: 0.75rem; color: #f59e0b; margin-bottom: 0.3rem;"><strong>En Proceso</strong></div>
+                                        <div style="color: white; font-size: 0.9rem; margin-bottom: 0.5rem;">Apoyo Matemáticas (2º ESO B)</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;"><i class="ph-fill ph-clock"></i> Lunes 10:00 - 11:45</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;"><i class="ph-fill ph-student"></i> Alumno: Martín G. (DIAC activo)</div>
+                                    </div>
+                                    <div style="background: rgba(15, 23, 42, 0.9); padding: 1rem; border-radius: 0.5rem; border-left: 3px solid #10b981;">
+                                        <div style="font-size: 0.75rem; color: #10b981; margin-bottom: 0.3rem;"><strong>Completado</strong></div>
+                                        <div style="color: white; font-size: 0.9rem; margin-bottom: 0.5rem;">Observación en Aula (1º Primaria)</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;"><i class="ph-fill ph-file-text"></i> Informe de observación entregado.</div>
+                                    </div>
+                                    <button class="btn-ghost" style="width: 100%; justify-content: center; border: 1px dashed rgba(255,255,255,0.2);"><i class="ph-bold ph-plus"></i> Añadir Tarea PT</button>
+                                </div>
+                            </div>
+
+                            <!-- Columna AL -->
+                            <div class="glass-panel" style="min-height: 400px; padding: 1rem;">
+                                <h3 style="color: #8b5cf6; font-size: 1rem; border-bottom: 1px solid rgba(139,92,246,0.3); padding-bottom: 0.5rem; margin-bottom: 1rem; text-align: center;">Área AL</h3>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="background: rgba(15, 23, 42, 0.9); padding: 1rem; border-radius: 0.5rem; border-left: 3px solid #ef4444;">
+                                        <div style="font-size: 0.75rem; color: #ef4444; margin-bottom: 0.3rem;"><strong>Pendiente / Urgente</strong></div>
+                                        <div style="color: white; font-size: 0.9rem; margin-bottom: 0.5rem;">Evaluación Fonológica (Infantil 5 años)</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;"><i class="ph-fill ph-student"></i> Alumna: Sofía M.</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;"><i class="ph-fill ph-warning"></i> Derivación urgente de tutora.</div>
+                                    </div>
+                                    <div style="background: rgba(15, 23, 42, 0.9); padding: 1rem; border-radius: 0.5rem; border-left: 3px solid #f59e0b;">
+                                        <div style="font-size: 0.75rem; color: #f59e0b; margin-bottom: 0.3rem;"><strong>En Proceso</strong></div>
+                                        <div style="color: white; font-size: 0.9rem; margin-bottom: 0.5rem;">Intervención TEL Grupal</div>
+                                        <div style="color: #94a3b8; font-size: 0.8rem;"><i class="ph-fill ph-clock"></i> Miércoles 12:00 - 13:00</div>
+                                    </div>
+                                    <button class="btn-ghost" style="width: 100%; justify-content: center; border: 1px dashed rgba(255,255,255,0.2);"><i class="ph-bold ph-plus"></i> Añadir Tarea AL</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- VISTA: Bitácora / Diario -->
+            <div id="view-bitacora" class="view-section">
+                <header class="center-header" style="margin-bottom: 2rem;">
+                    <h1>Mi Diario de Actuaciones</h1>
+                    <p>Registra las tareas diarias y consultas para evidenciar el volumen real de trabajo del departamento.</p>
+                </header>
+
+                <div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <textarea id="bitacora-input" placeholder="Ej: He asesorado a la tutora de 3ºA sobre adaptación de matemáticas, reunión con familia de Carlos M. y trámite de beca NEAE..." rows="4" style="width: 100%; border-radius: 0.5rem; padding: 1rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; resize: vertical; font-family: inherit; font-size: 0.95rem;"></textarea>
+                        <button onclick="window.addBitacoraEntry()" class="btn-primary" style="align-self: flex-end;"><i class="ph-bold ph-plus"></i> Guardar Actuación</button>
+                    </div>
+
+                    <h3 style="font-size: 1.1rem; color: var(--accent-secondary); margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;"><i class="ph-bold ph-clock-counter-clockwise"></i> Registro Histórico</h3>
+                    <div id="bitacora-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- Se inyecta con JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: Repositorio Documental -->
+            <div id="view-repositorio" class="view-section">
+                <header class="center-header" style="margin-bottom: 2rem;">
+                    <h1>Repositorio del Departamento</h1>
+                    <p>Sube y organiza los documentos clave del centro (POAT, PXAD, Protocolos) para tenerlos siempre a mano.</p>
+                </header>
+
+                <div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
+                    <div style="border: 1px dashed rgba(255,255,255,0.2); padding: 1rem; border-radius: 0.5rem; text-align: center; margin-bottom: 2rem; background: rgba(0,0,0,0.1); cursor: pointer; display: flex; flex-direction: column; align-items: center; max-width: 300px; margin-left: auto; margin-right: auto;" onclick="document.getElementById('repo-upload').click()">
+                        <i class="ph-bold ph-upload-simple" style="font-size: 1.2rem; color: var(--accent-primary); margin-bottom: 0.2rem;"></i>
+                        <span style="color: white; font-size: 0.85rem; font-weight: bold;">Adjuntar archivo</span>
+                        <span style="color: var(--text-muted); font-size: 0.7rem;">(Se registra en local)</span>
+                        <input type="file" id="repo-upload" style="display: none;" onchange="window.handleFileUpload(event)">
+                    </div>
+
+                    <h3 style="font-size: 1.1rem; color: var(--accent-secondary); margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;"><i class="ph-bold ph-folder"></i> Documentos Archivados</h3>
+                    <div id="repo-list" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <!-- Se inyecta con JS -->
+                    </div>
+                </div>
+            </div>
+
+
+        </main> <!-- Closes main-content -->
+    </div> <!-- Closes app-container -->
+    <!-- MODAL ACI / DIAC (Fase 9) -->
+    <div id="aci-modal" class="modal-overlay">
+        <div class="modal-document">
+            <div class="no-print" style="position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.3rem;">
+                <button title="Modo Edición: Haz clic en cualquier texto del documento para modificarlo a mano" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: help; font-size: 0.9rem;"><i class="ph-bold ph-pencil-simple"></i></button>
+                <button onclick="window.print()" title="Imprimir / Guardar como PDF" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.9rem;"><i class="ph-bold ph-printer"></i></button>
+                <button onclick="closeACI()" title="Cerrar documento" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.9rem;"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div id="aci-modal-content" contenteditable="true" style="outline: none; padding: 1rem; border: 1px dashed transparent; transition: all 0.3s;" onfocus="this.style.border='1px dashed #3b82f6'; this.style.background='rgba(59, 130, 246, 0.05)';" onblur="this.style.border='1px dashed transparent'; this.style.background='transparent';">
+                <!-- Se inyecta con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MEMORIA ANUAL (Fase 10) -->
+    <div id="memoria-modal" class="modal-overlay">
+        <div class="modal-document">
+            <div class="no-print" style="position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.3rem;">
+                <button title="Modo Edición: Haz clic en cualquier texto del documento para modificarlo a mano" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: help; font-size: 0.9rem;"><i class="ph-bold ph-pencil-simple"></i></button>
+                <button onclick="window.print()" title="Imprimir / Guardar como PDF" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.9rem;"><i class="ph-bold ph-printer"></i></button>
+                <button onclick="closeMemoria()" title="Cerrar documento" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.9rem;"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div id="memoria-modal-content" contenteditable="true" style="outline: none; padding: 1rem; border: 1px dashed transparent; transition: all 0.3s;" onfocus="this.style.border='1px dashed #3b82f6'; this.style.background='rgba(59, 130, 246, 0.05)';" onblur="this.style.border='1px dashed transparent'; this.style.background='transparent';">
+                <!-- Se inyecta con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ACTA DE REUNIÓN (Familias) -->
+    <div id="acta-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; overflow-y: auto; padding: 2rem;">
+        <div style="background: white; color: black; width: 100%; max-width: 800px; padding: 3rem; border-radius: 0.5rem; position: relative;" id="acta-print-area">
+            
+            <div class="no-print" style="position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.3rem;">
+                <button title="Modo Edición: Haz clic en cualquier texto del documento para modificarlo a mano" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: help; font-size: 0.9rem;"><i class="ph-bold ph-pencil-simple"></i></button>
+                <button onclick="window.print()" title="Imprimir / Guardar como PDF" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.9rem;"><i class="ph-bold ph-printer"></i></button>
+                <button onclick="document.getElementById('acta-modal').style.display='none'" title="Cerrar documento" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.4rem; border-radius: 0.25rem; cursor: pointer; font-size: 0.9rem;"><i class="ph-bold ph-x"></i></button>
+            </div>
+
+            <div style="border-bottom: 2px solid #1e293b; padding-bottom: 1rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 style="margin: 0; font-size: 1.5rem; color: #1e293b;">DEPARTAMENTO DE ORIENTACIÓN</h2>
+                    <p style="margin: 0; color: #64748b; font-size: 0.9rem;">Acta de Entrevista con Familia / Tutor Legal</p>
+                </div>
+                <div style="text-align: right; font-size: 0.9rem;">
+                    <strong>Fecha:</strong> <span id="acta-fecha" contenteditable="true"></span><br>
+                    <strong>ID Expediente:</strong> <span id="acta-student-id" contenteditable="true"></span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #1e293b; font-size: 1.1rem; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.3rem;">1. DATOS DE LA REUNIÓN</h3>
+                <p><strong>Motivo Principal:</strong> <span id="acta-motivo" contenteditable="true" style="padding: 0.2rem; outline: none;" onfocus="this.style.background='#f1f5f9'" onblur="this.style.background='transparent'"></span></p>
+                <p><strong>Convocados:</strong> Equipo de Orientación y Tutor/a Legal del alumno.</p>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h3 style="color: #1e293b; font-size: 1.1rem; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.3rem;">2. ACUERDOS Y CONCLUSIONES</h3>
+                <div id="acta-contenido" contenteditable="true" style="white-space: pre-wrap; font-family: inherit; margin-top: 1rem; line-height: 1.6; padding: 0.5rem; outline: none; border: 1px dashed transparent;" onfocus="this.style.border='1px dashed #cbd5e1'; this.style.background='#f8fafc';" onblur="this.style.border='1px dashed transparent'; this.style.background='transparent';"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 5rem; padding-top: 2rem;">
+                <div style="text-align: center; width: 45%;">
+                    <hr style="border: 1px solid #cbd5e1; margin-bottom: 0.5rem;">
+                    <strong>Firma Orientador/a</strong>
+                </div>
+                <div style="text-align: center; width: 45%;">
+                    <hr style="border: 1px solid #cbd5e1; margin-bottom: 0.5rem;">
+                    <strong>Firma Padre / Madre / Tutor Legal</strong>
+                </div>
+            </div>
+            
+            <p style="text-align: center; font-size: 0.7rem; color: #94a3b8; margin-top: 3rem;">Documento generado por OrientIA. Tratamiento de datos según Ley Orgánica 3/2018 (LOPDGDD).</p>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE NOTIFICACIONES (Fase 11) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Carga de FontAwesome / Phosphor Icons para iconos modernos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="script.js?v=34"></script>
+</body>
+</html>
